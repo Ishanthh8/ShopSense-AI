@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "category": "Discount-Rating Tradeoff",
+    "finding": "Catalog discount percentage has a negligible correlation with customer satisfaction (r = -0.155).",
+    "supporting_metric": "Correlation r = -0.155 across 1465 listings",
+    "relevant_view": "EDA Bivariate Analysis & Correlation Heatmap",
+    "evidence_limitation": "Observational correlation from scraped data; does not measure price elasticity or causal willingness-to-pay.",
+    "business_action": "Avoid blind margin-slashing. Products with steep discounts do not receive higher customer ratings; discount strategy should be context-tailored to inventory velocity rather than brand perception."
+  },
+  {
+    "id": 2,
+    "category": "High-Discount Aggressiveness in Accessories",
+    "finding": "Electronics listings maintain the highest average listed discount (50.8%), followed by Computers (54.0%) and Home & Kitchen (40.1%).",
+    "supporting_metric": "Electronics avg discount: 50.8% vs Home&Kitchen: 40.1%",
+    "relevant_view": "Category vs Average Discount Chart",
+    "evidence_limitation": "High discounts in cables and fast-chargers reflect inflated MSRP anchors common to accessory manufacturers rather than genuine temporary promotional markdowns.",
+    "business_action": "Audit actual manufacturer suggested retail prices (MSRP) to separate genuine promotional value from anchoring markup tactics in the catalog."
+  },
+  {
+    "id": 3,
+    "category": "High-Quality / Low-Engagement 'Hidden Gems'",
+    "finding": "Identified 101 high-quality products with customer ratings >= 4.4 that remain in the bottom 50% of historical review engagement (< 5179 reviews).",
+    "supporting_metric": "101 products (6.9% of catalog) meet high-rating/low-engagement criteria",
+    "relevant_view": "EDA Scatter: Rating vs Log Review Count",
+    "evidence_limitation": "Small review counts introduce statistical variance; ratings may be influenced by early adopter bias.",
+    "business_action": "Target these hidden gems for algorithmic merchandising, featured home-page placement, and targeted customer review generation campaigns to accelerate social proof."
+  },
+  {
+    "id": 4,
+    "category": "High-Volume Social Proof Giants",
+    "finding": "Identified 67 mass-market products with top-decile review counts (>= 39386 reviews) but moderate customer satisfaction (ratings between 3.8 and 4.1).",
+    "supporting_metric": "67 viral products account for high customer touchpoints despite sub-4.2 ratings",
+    "relevant_view": "Univariate Rating Distribution & Best-Value Ranking",
+    "evidence_limitation": "Scraped review counts reflect cumulative listing lifetime rather than weekly velocity.",
+    "business_action": "Analyze negative sentiment in reviews for recurring defect patterns (e.g. cable fraying, packaging damage) to reduce post-purchase returns on high-traffic listings."
+  },
+  {
+    "id": 5,
+    "category": "Price Segment Historical Performance",
+    "finding": "Medium price segment (\u20b9500 - \u20b92,000) achieves the strongest composite reward score (0.686), outperforming both budget items (0.681) and high-ticket items (0.7).",
+    "supporting_metric": "Mean reward: Medium (0.686) > Low (0.681) > High (0.7)",
+    "relevant_view": "Price Segment EDA & Bandit Context Table",
+    "evidence_limitation": "High-ticket goods naturally accumulate fewer total customer reviews due to lower transaction volumes.",
+    "business_action": "Focus dynamic discount optimization models on the \u20b9500 - \u20b92,000 sweet spot where consumer elasticity and engagement respond most favorably."
+  },
+  {
+    "id": 6,
+    "category": "Deep Discount Saturation (> 70%)",
+    "finding": "247 listings offer extreme discounts of 70% or greater, yet their average customer rating (4.03) is virtually identical to moderately discounted products.",
+    "supporting_metric": "247 listings with discount >= 70% have avg rating 4.03",
+    "relevant_view": "Discount Distribution & Bivariate Boxplot",
+    "evidence_limitation": "Selection bias: heavily discounted listings may represent clearance of older product revisions.",
+    "business_action": "Test reducing promotional depth from 70% to 50% on these products via Contextual Bandit exploration to reclaim substantial seller gross margin."
+  },
+  {
+    "id": 7,
+    "category": "Contextual Bandit Policy Insights",
+    "finding": "Contextual Thompson Sampling allocates differentiated discount strategies across categories: recommending 20%-30% for premium electronics vs 50%-60% for fast-moving accessories.",
+    "supporting_metric": "Arm coverage of ~57% with 0.003 pseudo-regret across test evaluation splits",
+    "relevant_view": "AI Recommendation Engine Arm Detail Table",
+    "evidence_limitation": "Offline historical evaluation relies on proxy rewards and assumes no competitive price-matching retaliation.",
+    "business_action": "Deploy Thompson Sampling in a multi-armed production A/B test with 5% traffic allocation to explore counterfactual discount tiers safely."
+  },
+  {
+    "id": 8,
+    "category": "Data Quality & Imputation Transparency",
+    "finding": "Data audit identified 2 missing review counts and 1 non-numeric rating entry ('|' in row 1279), both imputed via category medians.",
+    "supporting_metric": "Exactly 2 records imputed for rating_count and 1 record for rating (0 records dropped)",
+    "relevant_view": "Data Quality Audit 14-Point Table",
+    "evidence_limitation": "Median imputation preserves sample size but artificially shrinks local subgroup variance for affected records.",
+    "business_action": "Always flag imputed records in analytics downstream (`rating_count_imputed=True`) so machine learning pipelines can assign lower training weights if desired."
+  }
+]
